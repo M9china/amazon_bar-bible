@@ -1,30 +1,30 @@
-import Image from 'next/image';
-import { Cocktail } from '../types';
+import Image from "next/image";
+import { Cocktail } from "../types";
 interface Props {
   data: Cocktail[];
 }
 
-export const BarBibleTable = ({ data }: Props) =>{
+export const BarBibleTable = ({ data }: Props) => {
   return (
-    <div className="overflow-x-auto rounded-xl border">
+    <div className="overflow-x-auto border">
       <table className="min-w-full">
         <thead>
           <tr>
-            <th>QTY</th>
-            <th>INGREDIENT</th>
-            <th>METHOD</th>
-            <th>GLASS</th>
-            <th>GARNISH</th>
-            <th>PHOTO</th>
+            <th className="border-r px-4 py-1">QTY</th>
+            <th className="border-r px-4 py-1">INGREDIENT</th>
+            <th className="border-r px-4 py-1">METHOD</th>
+            <th className="border-r px-4 py-1">GLASS</th>
+            <th className="border-r px-4 py-1">GARNISH</th>
+            <th className="px-4 py-2">PHOTO</th>
           </tr>
         </thead>
 
-        <tbody>
+        <tbody className="">
           {data.map((cocktail) => (
-            <tr key={cocktail.id}>
+            <tr key={cocktail.id} className="border-t ">
               <td>
                 {cocktail.recipe.map((item) => (
-                  <div key={item.ingredient}>
+                  <div key={item.ingredient} className="px-4">
                     {item.quantity}ml
                   </div>
                 ))}
@@ -32,17 +32,17 @@ export const BarBibleTable = ({ data }: Props) =>{
 
               <td>
                 {cocktail.recipe.map((item) => (
-                  <div key={item.ingredient}>
+                  <div key={item.ingredient} className="px-4">
                     {item.ingredient}
                   </div>
                 ))}
               </td>
 
-              <td>{cocktail.method}</td>
+              <td className="px-4">{cocktail.method}</td>
 
-              <td>{cocktail.glass}</td>
+              <td className="px-4">{cocktail.glass}</td>
 
-              <td>{cocktail.garnish}</td>
+              <td className="px-4">{cocktail.garnish}</td>
 
               <td>
                 <Image
@@ -50,7 +50,7 @@ export const BarBibleTable = ({ data }: Props) =>{
                   alt={cocktail.name}
                   width={60}
                   height={60}
-                  className="rounded-md"
+                  className="rounded-md flex items-center justify-center"
                 />
               </td>
             </tr>
@@ -59,4 +59,4 @@ export const BarBibleTable = ({ data }: Props) =>{
       </table>
     </div>
   );
-}
+};
