@@ -6,57 +6,61 @@ interface Props {
 
 export const BarBibleTable = ({ data }: Props) => {
   return (
-    <div className="overflow-x-auto border">
-      <table className="min-w-full">
-        <thead>
-          <tr>
-            <th className="border-r px-4 py-1">QTY</th>
-            <th className="border-r px-4 py-1">INGREDIENT</th>
-            <th className="border-r px-4 py-1">METHOD</th>
-            <th className="border-r px-4 py-1">GLASS</th>
-            <th className="border-r px-4 py-1">GARNISH</th>
-            <th className="px-4 py-2">PHOTO</th>
-          </tr>
-        </thead>
+    <div>
+      {data.map((cocktail) => (
+        <div key={cocktail.id} className="overflow-x-auto mb-10 border rounded-md">
+          <h1 className="font-bold text-lg px-4 py-2">{cocktail.name}</h1>
 
-        <tbody className="">
-          {data.map((cocktail) => (
-            <tr key={cocktail.id} className="border-t ">
-              <td>
-                {cocktail.recipe.map((item) => (
-                  <div key={item.ingredient} className="px-4">
-                    {item.quantity}ml
-                  </div>
-                ))}
-              </td>
+          <table key={cocktail.id} className="min-w-full ">
+            <thead className="bg-gray-200 text-sm font-medium text-gray-900 border-t">
+              <tr>
+                <th className="border-r py-2 w-[8rem]">QTY</th>
+                <th className="border-r py-2 w-[18rem]">INGREDIENT</th>
+                <th className="border-r py-2 w-[16rem]">METHOD</th>
+                <th className="border-r py-2 w-[14rem]">GLASS</th>
+                <th className="border-r py-2 w-[12rem]">GARNISH</th>
+                <th className="py-2 w-[10rem]">PHOTO</th>
+              </tr>
+            </thead>
 
-              <td>
-                {cocktail.recipe.map((item) => (
-                  <div key={item.ingredient} className="px-4">
-                    {item.ingredient}
-                  </div>
-                ))}
-              </td>
+            <tbody className="">
+              <tr key={cocktail.id} className="border-t ">
+                <td>
+                  {cocktail.recipe.map((item) => (
+                    <div key={item.ingredient} className="px-4 py-1 border-b border-r">
+                      {item.quantity}ml
+                    </div>
+                  ))}
+                </td>
 
-              <td className="px-4">{cocktail.method}</td>
+                <td>
+                  {cocktail.recipe.map((item) => (
+                    <div key={item.ingredient} className="px-4 border-b border-r py-1">
+                      {item.ingredient}
+                    </div>
+                  ))}
+                </td>
 
-              <td className="px-4">{cocktail.glass}</td>
+                <td className="px-4 border-r">{cocktail.method}</td>
 
-              <td className="px-4">{cocktail.garnish}</td>
+                <td className="px-4 border-r">{cocktail.glass}</td>
 
-              <td>
-                <Image
-                  src={cocktail.photo}
-                  alt={cocktail.name}
-                  width={60}
-                  height={60}
-                  className="rounded-md flex items-center justify-center"
-                />
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+                <td className="px-4 border-r">{cocktail.garnish}</td>
+
+                <td>
+                  <Image
+                    src={cocktail.photo}
+                    alt={cocktail.name}
+                    width={60}
+                    height={60}
+                    className="rounded-md flex items-center justify-center"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      ))}
     </div>
   );
 };
