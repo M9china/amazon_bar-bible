@@ -20,7 +20,8 @@
     ],
     "paths": {
       // "@/*": ["./src/*"],
-      "@components/*": ["./src/features/cocktails/components/*"],
+      // "@components/*": ["./src/features/cocktails/components/*"],
+      "@/*": ["./src/features/*"],
     }
   },
   "include": [
